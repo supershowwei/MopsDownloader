@@ -21,7 +21,7 @@ param(
 # ===== 設定 =====
 
 # MopsDownloader.exe 路徑 (相對路徑以本腳本所在目錄為準)
-$ExePath = 'D:\Lab\MopsDownloader\dist\1.0.2\MopsDownloader.exe'
+$ExePath = 'D:\Lab\MopsDownloader\dist\1.0.3\MopsDownloader.exe'
 
 # 檔案已存在時是否覆寫 ($true 覆寫 / $false 略過)
 $Force = $false

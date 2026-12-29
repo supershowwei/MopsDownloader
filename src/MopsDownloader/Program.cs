@@ -69,7 +69,7 @@ namespace MopsDownloader
             Console.WriteLine("  MopsDownloader annual <股票代號> <年度> [-o 輸出資料夾] [-f]");
             Console.WriteLine();
             Console.WriteLine("指令：");
-            Console.WriteLine("  fin      下載財務報告書 (中文版合併財報)，檔名：代號_年度Q1/Q2/Q3/Y");
+            Console.WriteLine("  fin      下載財務報告書 (中文版合併財報，無合併改抓個別)，檔名：代號_年度Q1/Q2/Q3/Y");
             Console.WriteLine("           加 -l 下載全部季別，未加只下載第四季");
             Console.WriteLine("  annual   下載股東會年報 (F11 優先，否則 F04)，檔名：代號_年度F11/F04");
             Console.WriteLine();
