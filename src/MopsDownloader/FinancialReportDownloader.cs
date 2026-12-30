@@ -35,8 +35,8 @@ namespace MopsDownloader
         /// <param name="outputDir">輸出資料夾</param>
         /// <param name="overwrite">檔案已存在時是否覆寫</param>
         /// <param name="isLatest">是否為最新年度：是則下載全部季別，否則只下載第四季</param>
-        /// <returns>成功下載 (或已存在) 的檔案數</returns>
-        public async Task<int> DownloadAsync(string coId, int year, string outputDir, bool overwrite, bool isLatest)
+        /// <returns>應下載的季別是否全部成功 (或已存在)；查無資料或任一季失敗時為 false</returns>
+        public async Task<bool> DownloadAsync(string coId, int year, string outputDir, bool overwrite, bool isLatest)
         {
             Console.WriteLine("[財報] {0} {1} 年 查詢中...", coId, year);
 
@@ -71,7 +71,7 @@ namespace MopsDownloader
                 Console.WriteLine(isLatest
                     ? "[財報] {0} {1} 年 查無中文版合併或個別財報"
                     : "[財報] {0} {1} 年 查無第四季中文版合併或個別財報", coId, year);
-                return 0;
+                return false;
             }
 
             var count = 0;
@@ -93,7 +93,13 @@ namespace MopsDownloader
                 }
             }
 
-            return count;
+            var failed = targets.Count - count;
+            if (failed > 0)
+            {
+                Console.WriteLine("[財報] {0} {1} 年 有 {2} 份下載失敗", coId, year, failed);
+            }
+
+            return failed == 0;
         }
 
         private async Task<bool> DownloadOneAsync(DocEntry entry, string destPath, bool overwrite)

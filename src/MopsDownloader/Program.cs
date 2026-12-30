@@ -42,8 +42,7 @@ namespace MopsDownloader
                         if (opt.Command == "fin")
                         {
                             var downloader = new FinancialReportDownloader(client);
-                            var n = await downloader.DownloadAsync(coId, opt.Year, opt.OutputDir, opt.Overwrite, opt.IsLatest);
-                            allOk &= n > 0;
+                            allOk &= await downloader.DownloadAsync(coId, opt.Year, opt.OutputDir, opt.Overwrite, opt.IsLatest);
                         }
                         else
                         {
